@@ -1,0 +1,7 @@
+.direnv/
+.cache/
+.envrc
+build/
+compile_commands.json
+result
+result-*
