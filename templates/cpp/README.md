@@ -37,6 +37,7 @@ Configuring `debug` writes `build/debug/compile_commands.json`.
 | `asan`    | Debug + AddressSanitizer/UndefinedBehaviorSanitizer |
 | `tidy`    | Debug + clang-tidy during the build |
 | `ci`      | `asan` + warnings as errors |
+| `ci-tidy` | `tidy` + warnings as errors |
 
 Run the full CI sequence with `cmake --workflow --preset ci`.
 
