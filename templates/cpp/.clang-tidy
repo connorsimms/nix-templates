@@ -1,11 +1,14 @@
-Checks: >
-  -*,
-  bugprone-*,
-  cppcoreguidelines-*,
-  misc-*,
-  modernize-*,
-  performance-*,
-  readability-*,
+Checks:
+  - "-*"
+  - "bugprone-*"
+  - "performance-*"
+  - "modernize-*"
+  - "portability-*"
+  - "cppcoreguidelines-*"
+  - "readability-*"
+  - "misc-*"
+  # Noisy rules (as needed)
+  # - ...
 
 WarningsAsErrors: ""
 HeaderFilterRegex: "(^|.*/)(src|include)/"

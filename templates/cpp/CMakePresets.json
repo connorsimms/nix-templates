@@ -62,6 +62,14 @@
             "name": "ci",
             "displayName": "CI: ASan/UBSan + warnings as errors",
             "inherits": ["debug", "with-asan", "with-werror"]
+        },
+        {
+            "name": "ci-tidy",
+            "displayName": "CI: clang-tidy, warnings as errors",
+            "inherits": ["debug", "with-werror"],
+            "cacheVariables": {
+                "CMAKE_CXX_CLANG_TIDY": "clang-tidy;--warnings-as-errors=*"
+            }
         }
     ],
     "buildPresets": [
@@ -69,7 +77,8 @@
         { "name": "release", "configurePreset": "release" },
         { "name": "asan", "configurePreset": "asan" },
         { "name": "tidy", "configurePreset": "tidy" },
-        { "name": "ci", "configurePreset": "ci" }
+        { "name": "ci", "configurePreset": "ci" },
+        { "name": "ci-tidy", "configurePreset": "ci-tidy" }
     ],
     "testPresets": [
         {
@@ -97,6 +106,13 @@
                 { "type": "configure", "name": "ci" },
                 { "type": "build", "name": "ci" },
                 { "type": "test", "name": "ci" }
+            ]
+        },
+        {
+            "name": "ci-tidy",
+            "steps": [
+                { "type": "configure", "name": "ci-tidy" },
+                { "type": "build", "name": "ci-tidy" }
             ]
         }
     ]
