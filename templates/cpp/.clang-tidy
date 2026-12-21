@@ -8,5 +8,5 @@ Checks: >
   readability-*,
 
 WarningsAsErrors: ""
-HeaderFilterRegex: "^(src|include)/"
+HeaderFilterRegex: "(^|.*/)(src|include)/"
 FormatStyle: file
