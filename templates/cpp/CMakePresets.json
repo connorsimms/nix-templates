@@ -1,0 +1,103 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": { "major": 3, "minor": 26, "patch": 0 },
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+            }
+        },
+        {
+            "name": "with-asan",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all"
+            }
+        },
+        {
+            "name": "with-tidy",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_CXX_CLANG_TIDY": "clang-tidy"
+            }
+        },
+        {
+            "name": "with-werror",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_COMPILE_WARNING_AS_ERROR": "ON"
+            }
+        },
+        {
+            "name": "debug",
+            "displayName": "Debug",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "release",
+            "displayName": "Release",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "asan",
+            "displayName": "Debug + ASan/UBSan",
+            "inherits": ["debug", "with-asan"]
+        },
+        {
+            "name": "tidy",
+            "displayName": "Debug + clang-tidy",
+            "inherits": ["debug", "with-tidy"]
+        },
+        {
+            "name": "ci",
+            "displayName": "CI: ASan/UBSan + warnings as errors",
+            "inherits": ["debug", "with-asan", "with-werror"]
+        }
+    ],
+    "buildPresets": [
+        { "name": "debug", "configurePreset": "debug" },
+        { "name": "release", "configurePreset": "release" },
+        { "name": "asan", "configurePreset": "asan" },
+        { "name": "tidy", "configurePreset": "tidy" },
+        { "name": "ci", "configurePreset": "ci" }
+    ],
+    "testPresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "output": { "outputOnFailure": true },
+            "execution": { "noTestsAction": "error" }
+        },
+        {
+            "name": "with-asan",
+            "hidden": true,
+            "environment": {
+                "UBSAN_OPTIONS": "print_stacktrace=1"
+            }
+        },
+        { "name": "debug", "inherits": "base", "configurePreset": "debug" },
+        { "name": "release", "inherits": "base", "configurePreset": "release" },
+        { "name": "asan", "inherits": ["base", "with-asan"], "configurePreset": "asan" },
+        { "name": "ci", "inherits": ["base", "with-asan"], "configurePreset": "ci" }
+    ],
+    "workflowPresets": [
+        {
+            "name": "ci",
+            "steps": [
+                { "type": "configure", "name": "ci" },
+                { "type": "build", "name": "ci" },
+                { "type": "test", "name": "ci" }
+            ]
+        }
+    ]
+}

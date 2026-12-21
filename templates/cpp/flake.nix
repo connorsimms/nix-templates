@@ -15,17 +15,27 @@
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
     in
     {
-      devShells = forAllSystems (pkgs: {
-        default = pkgs.mkShell.override { stdenv = pkgs.clangStdenv; } {
-          packages = [
-            pkgs.clang-tools
-            pkgs.cmake
-            pkgs.ninja
-            pkgs.pkg-config
-            pkgs.lldb
-          ]
-          ++ pkgs.lib.optionals pkgs.stdenv.isLinux [ pkgs.gdb ];
-        };
-      });
+      devShells = forAllSystems (
+        pkgs:
+        let
+          llvm = pkgs.llvmPackages_23;
+        in
+        {
+          default = pkgs.mkShell.override { stdenv = llvm.stdenv; } {
+            packages = [
+              llvm.clang-tools
+              llvm.lldb
+              pkgs.cmake
+              pkgs.ninja
+              pkgs.pkg-config
+            ]
+            ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.gdb ];
+
+            buildInputs = [ pkgs.gtest ];
+
+            hardeningDisable = [ "fortify" ];
+          };
+        }
+      );
     };
 }

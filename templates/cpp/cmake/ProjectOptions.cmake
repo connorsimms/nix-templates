@@ -1,13 +1,14 @@
-add_library(project_warnings INTERFACE)
+add_library(myproject_warnings INTERFACE)
+add_library(myproject::warnings ALIAS myproject_warnings)
 
-if(NOT CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC")
+if(CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC")
+    target_compile_options(myproject_warnings INTERFACE /W4 /permissive-)
+else()
     target_compile_options(
-        project_warnings
+        myproject_warnings
         INTERFACE
-            -Wall -Wextra -Wshadow -Wpedantic 
+            -Wall -Wextra -Wshadow -Wpedantic
             -Wnon-virtual-dtor -Woverloaded-virtual
             -Wold-style-cast -Wconversion -Wsign-conversion
     )
-else()
-    target_compile_options(project_warnings INTERFACE /W4 /permissive-)
 endif()

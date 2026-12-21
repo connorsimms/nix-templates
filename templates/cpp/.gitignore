@@ -3,5 +3,6 @@
 .envrc
 build/
 compile_commands.json
+CMakeUserPresets.json
 result
 result-*
