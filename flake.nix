@@ -14,10 +14,12 @@
           description = "Basic Python project: uv-based";
           path = ./templates/python;
         };
+
         minimal = {
           description = "A bare devShell setup";
           path = ./templates/minimal;
         };
+
         default = self.templates.minimal;
       };
     };
